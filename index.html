@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How CS and AI Became My Interdiscipline</title>
+  <meta name="description" content="A visual translation of a two-part essay on whether computer science and artificial intelligence are genuinely interdisciplinary, and on who gets to decide who does interdisciplinary work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-nav" aria-label="Section navigation">
+    <a href="#top" class="brand">Interdiscipline</a>
+    <nav>
+      <ul>
+        <li><a href="#preface">Preface</a></li>
+        <li><a href="#reaction">Reaction</a></li>
+        <li><a href="#argument">Argument</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#coda">Two axes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker">Two parts, one question</p>
+        <h1>How CS and AI<br>Became My Interdiscipline</h1>
+        <p class="thesis">Computer science and AI integrates other fields deeply enough to produce new domains. A second question, less often asked, is who controls access to that integration in practice.</p>
+        <p class="byline">By Vignan &middot; <span class="readtime">about a 3-minute read</span></p>
+      </div>
+
+      <div class="hero-sigil" aria-hidden="true">
+        <svg viewBox="0 0 180 180" role="presentation">
+          <defs>
+            <style>
+              .h-ring { fill: none; stroke: #0D5C63; stroke-width: 1.5; opacity: 0.55; }
+              .h-ring-1 { stroke-dasharray: 4 3; }
+              .h-dot { fill: #0D5C63; }
+              .h-dot-soft { fill: #0D5C63; opacity: 0.35; }
+              .h-axis { stroke: #0D5C63; stroke-width: 1.5; opacity: 0.5; }
+            </style>
+          </defs>
+          <!-- two interlocking rings + connecting axis -->
+          <circle cx="70" cy="90" r="55" class="h-ring"/>
+          <circle cx="110" cy="90" r="55" class="h-ring h-ring-1"/>
+          <line x1="15" y1="90" x2="165" y2="90" class="h-axis"/>
+          <circle cx="70" cy="90" r="5" class="h-dot"/>
+          <circle cx="110" cy="90" r="5" class="h-dot"/>
+          <circle cx="90" cy="90" r="3" class="h-dot-soft"/>
+          <circle cx="40" cy="90" r="3" class="h-dot-soft"/>
+          <circle cx="140" cy="90" r="3" class="h-dot-soft"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="preface" class="preface" aria-labelledby="preface-h">
+      <h2 id="preface-h">Preface: The Rhetorical Situation</h2>
+      <p class="lede">This site is a visual translation of a two-part written essay. The block below sets out the rhetorical situation for the translation.</p>
+      <dl class="situation">
+        <dt>Text</dt><dd>One page, scrolled. Anchored sections you can jump between.</dd>
+        <dt>Author</dt><dd>Vignan. Third-year undergraduate in computer science and artificial intelligence, writing with direct experience of undergraduate research.</dd>
+        <dt>Audience</dt><dd>Undergraduates considering interdisciplinary research who have not yet worked in a lab. Secondary: readers interested in how interdisciplinary fields form and who participates in them.</dd>
+        <dt>Purposes</dt><dd>To describe how access to interdisciplinary research is mediated by principal investigators, for an audience that has not yet encountered the dynamic firsthand. To make a usually-informal observation available in a public format.</dd>
+        <dt>Setting</dt><dd>Read on the open web, on a phone or a laptop, by readers who arrived via a search or a link. A first pass is likely a skim, with interested readers returning to specific sections.</dd>
+      </dl>
+    </section>
+
+    <section id="reaction" aria-labelledby="reaction-h">
+      <h2 id="reaction-h">The reaction</h2>
+      <p class="dateline">A structural observation from undergraduate research</p>
+
+      <p>Wilthagen, Aarts, and Valcke describe interdisciplinarity as a spectrum that runs from disciplines barely talking to each other up through full integration. They treat the main obstacle as structural: departments, silos, the organization of universities.</p>
+
+      <p>At the level of an individual research lab, a different structure tends to be more directly relevant. The principal investigator typically determines which interdisciplinary projects are pursued and who works on them.</p>
+
+      <blockquote class="pullquote">
+        <p>It is something much older and more ordinary: a patronage system, a guild. Access to interdisciplinary work flows down from a small number of patrons, and merit is necessary but nowhere near sufficient.</p>
+      </blockquote>
+
+      <figure class="diagram patron-gate">
+        <svg viewBox="0 0 900 360" role="img" aria-labelledby="gate-t gate-d">
+          <title id="gate-t">The patron gate</title>
+          <desc id="gate-d">A funnel showing many ideas at the top narrowing through a single patron filter labeled PI into a small set of approved projects at the bottom.</desc>
+          <defs>
+            <style>
+              .g-bg { fill: #FBF1D6; }
+              .g-stroke { stroke: #0D5C63; stroke-width: 2; fill: none; }
+              .g-idea { fill: #FBF1D6; stroke: #0D5C63; stroke-width: 1.5; }
+              .g-idea-blocked { fill: #F5E5B8; stroke: #B89A4A; stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.7; }
+              .g-approved { fill: #0D5C63; stroke: none; }
+              .g-label-major { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; font-weight: 700; fill: #1F1B12; text-anchor: middle; }
+              .g-label-minor { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #5B5240; text-anchor: middle; letter-spacing: 0.04em; text-transform: uppercase; }
+              .g-label-pi { font-family: "IBM Plex Sans", sans-serif; font-size: 16px; font-weight: 700; fill: #FBF1D6; text-anchor: middle; }
+            </style>
+          </defs>
+
+          <text x="450" y="24" class="g-label-minor">ideas, questions, curiosities</text>
+          <g>
+            <circle cx="120" cy="70" r="22" class="g-idea"/>
+            <circle cx="220" cy="70" r="22" class="g-idea-blocked"/>
+            <circle cx="320" cy="70" r="22" class="g-idea"/>
+            <circle cx="420" cy="70" r="22" class="g-idea-blocked"/>
+            <circle cx="520" cy="70" r="22" class="g-idea"/>
+            <circle cx="620" cy="70" r="22" class="g-idea-blocked"/>
+            <circle cx="720" cy="70" r="22" class="g-idea-blocked"/>
+            <circle cx="780" cy="70" r="22" class="g-idea"/>
+          </g>
+
+          <!-- Funnel -->
+          <polygon points="80,130 820,130 540,240 360,240" class="g-stroke" fill="#FBF1D6"/>
+          <rect x="390" y="170" width="120" height="40" rx="4" fill="#0D5C63"/>
+          <text x="450" y="195" class="g-label-pi">PI</text>
+
+          <!-- channels into funnel (some blocked) -->
+          <line x1="120" y1="92" x2="380" y2="170" class="g-stroke" stroke-dasharray="3 4" opacity="0.5"/>
+          <line x1="320" y1="92" x2="430" y2="170" class="g-stroke"/>
+          <line x1="520" y1="92" x2="470" y2="170" class="g-stroke"/>
+          <line x1="780" y1="92" x2="510" y2="170" class="g-stroke" stroke-dasharray="3 4" opacity="0.5"/>
+
+          <!-- approved coming out -->
+          <line x1="430" y1="210" x2="380" y2="290" class="g-stroke"/>
+          <line x1="470" y1="210" x2="520" y2="290" class="g-stroke"/>
+          <circle cx="380" cy="310" r="22" class="g-approved"/>
+          <circle cx="520" cy="310" r="22" class="g-approved"/>
+          <text x="450" y="350" class="g-label-minor">approved projects</text>
+
+          <!-- side annotations -->
+          <text x="80" y="160" class="g-label-minor" text-anchor="start">merit</text>
+          <text x="820" y="160" class="g-label-minor" text-anchor="end">timing</text>
+        </svg>
+        <figcaption>Multiple project ideas at the top, the PI in the middle, and the projects that actually run at the bottom. In this system the active gatekeeper is an individual rather than an institutional structure.</figcaption>
+      </figure>
+
+      <p>When I first tried to name this, the phrase I reached for was "Ponzi scheme." That is wrong, and worth correcting out loud, because a sloppy metaphor is its own kind of bad argument. A Ponzi scheme is fraud, and it collapses. This is neither. It is something much older and more ordinary: a patronage system, a guild. Access to interdisciplinary work flows down from a small number of patrons, and merit is necessary but nowhere near sufficient. Timing, and whatever the patron happens to be curious about this year, do the rest.</p>
+
+      <p>I am not telling you this to complain into the void. I am telling you because the essay trains us to ask what interdisciplinarity <em>is</em>, and I think the more honest question, the one you only see from the inside, is who gets to decide who does it.</p>
+
+      <p>That is the question I am carrying into Part 2: how much of my own interdisciplinarity did I actually choose, and how much was simply handed to me?</p>
+    </section>
+
+    <section id="argument" aria-labelledby="argument-h">
+      <h2 id="argument-h">Where the field sits</h2>
+
+      <p>Applying the spectrum to computer science and AI involves a placement question. A weaker reading would classify the field as multidisciplinary, since it borrows methods from other disciplines. A stronger reading places it at interdisciplinary, on the basis that the integration is deep enough to produce new domains.</p>
+
+      <figure class="diagram spectrum">
+        <svg viewBox="0 0 900 200" role="img" aria-labelledby="spec-t spec-d">
+          <title id="spec-t">The disciplinary spectrum</title>
+          <desc id="spec-d">A horizontal bar divided into six segments left to right: monodisciplinary, multidisciplinary, cross-disciplinary, interdisciplinary, transdisciplinary, postdisciplinary. A pointer marks computer science and AI at the interdisciplinary band.</desc>
+          <defs>
+            <style>
+              .s-seg { stroke: #0D5C63; stroke-width: 1.5; }
+              .s-fill-0 { fill: #FBF1D6; }
+              .s-fill-1 { fill: #F5E5B8; }
+              .s-fill-2 { fill: #EFD898; }
+              .s-fill-3 { fill: #0D5C63; }
+              .s-fill-4 { fill: #EFD898; }
+              .s-fill-5 { fill: #F5E5B8; }
+              .s-label { font-family: "IBM Plex Sans", sans-serif; font-size: 12px; font-weight: 600; fill: #1F1B12; text-anchor: middle; }
+              .s-label-active { fill: #FBF1D6; }
+              .s-marker { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 500; fill: #0D5C63; text-anchor: middle; letter-spacing: 0.05em; text-transform: uppercase; }
+              .s-axis { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #5B5240; letter-spacing: 0.04em; text-transform: uppercase; }
+            </style>
+          </defs>
+
+          <text x="50" y="36" class="s-axis" text-anchor="start">less integrated</text>
+          <text x="850" y="36" class="s-axis" text-anchor="end">more integrated</text>
+
+          <rect x="50"  y="60" width="133" height="60" class="s-fill-0 s-seg"/>
+          <rect x="183" y="60" width="133" height="60" class="s-fill-1 s-seg"/>
+          <rect x="316" y="60" width="133" height="60" class="s-fill-2 s-seg"/>
+          <rect x="449" y="60" width="133" height="60" class="s-fill-3 s-seg"/>
+          <rect x="582" y="60" width="133" height="60" class="s-fill-4 s-seg"/>
+          <rect x="715" y="60" width="133" height="60" class="s-fill-5 s-seg"/>
+
+          <text x="116"  y="96" class="s-label">mono</text>
+          <text x="249"  y="96" class="s-label">multi</text>
+          <text x="382"  y="96" class="s-label">cross</text>
+          <text x="515"  y="96" class="s-label s-label-active">INTER</text>
+          <text x="648"  y="96" class="s-label">trans</text>
+          <text x="781"  y="96" class="s-label">post</text>
+
+          <!-- Marker -->
+          <polygon points="515,140 503,158 527,158" fill="#0D5C63"/>
+          <text x="515" y="180" class="s-marker">CS / AI sits here</text>
+        </svg>
+        <figcaption>Wilthagen, Aarts, and Valcke's spectrum, with CS and AI placed at the interdisciplinary band under the stronger reading.</figcaption>
+      </figure>
+
+      <p>Data science, the example used in the essay, illustrates this: a field that none of its parent disciplines fully owns. AI4Pain is a comparable case at smaller scale, drawing on machine learning, signal processing, and clinical medicine to address a single question.</p>
+    </section>
+
+    <section id="portfolio" aria-labelledby="portfolio-h" class="full-bleed">
+      <h2 id="portfolio-h">The integration, drawn</h2>
+      <p class="caption-lede">Machine learning sits at the center. Each edge names a discipline the project integrates with, beyond simply borrowing methods. The diagram is meant to show two things together: which integrations are in place, and how each one came to be assembled.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 720 460" role="img" aria-labelledby="port-diagram-title port-diagram-desc">
+          <title id="port-diagram-title">Research portfolio as a node-edge graph</title>
+          <desc id="port-diagram-desc">Four research projects, each connected by edges to the disciplines they integrate with machine learning: AI4Pain to signal processing and clinical medicine; IMPEL to education and labor economics; RIVeR Lab to robotics and computer vision; SMILE Lab to foundational vision models and time-series feature engineering.</desc>
+
+          <defs>
+            <style>
+              .node-circle { fill: #FBF1D6; stroke: #0D5C63; stroke-width: 2.5; }
+              .node-label { font-family: "IBM Plex Sans", ui-sans-serif, -apple-system, sans-serif; font-size: 14px; font-weight: 600; fill: #1B1B1E; text-anchor: middle; }
+              .edge-label { font-family: "IBM Plex Sans", ui-sans-serif, -apple-system, sans-serif; font-size: 11px; fill: #5A5A5E; text-anchor: middle; font-style: italic;
+                            paint-order: stroke fill; stroke: #FBF1D6; stroke-width: 5px; stroke-linejoin: round; }
+              .edge { stroke: #0D5C63; stroke-width: 1.5; opacity: 0.55; fill: none; }
+              .center-circle { fill: #0D5C63; stroke: none; }
+              .center-label { font-family: "IBM Plex Sans", ui-sans-serif, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: #FBF1D6; text-anchor: middle; }
+            </style>
+          </defs>
+
+          <!-- edges first, so the center circle covers them inside -->
+          <line x1="360" y1="230" x2="140" y2="100" class="edge"/>
+          <line x1="360" y1="230" x2="580" y2="100" class="edge"/>
+          <line x1="360" y1="230" x2="140" y2="360" class="edge"/>
+          <line x1="360" y1="230" x2="580" y2="360" class="edge"/>
+
+          <!-- center: ML (on top of edges) -->
+          <circle cx="360" cy="230" r="52" class="center-circle"/>
+          <text x="360" y="226" class="center-label">Machine</text>
+          <text x="360" y="242" class="center-label">Learning</text>
+
+          <!-- edge labels with honey halo so the X lines do not cut through -->
+          <text x="283" y="186" class="edge-label">biosignals + medicine</text>
+          <text x="437" y="186" class="edge-label">education + labor</text>
+          <text x="283" y="282" class="edge-label">robotics + vision</text>
+          <text x="437" y="282" class="edge-label">vision + foundations</text>
+
+          <!-- nodes -->
+          <g>
+            <circle cx="140" cy="100" r="56" class="node-circle"/>
+            <text x="140" y="106" class="node-label">AI4Pain</text>
+          </g>
+          <g>
+            <circle cx="580" cy="100" r="56" class="node-circle"/>
+            <text x="580" y="106" class="node-label">IMPEL</text>
+          </g>
+          <g>
+            <circle cx="140" cy="360" r="56" class="node-circle"/>
+            <text x="140" y="366" class="node-label">RIVeR Lab</text>
+          </g>
+          <g>
+            <circle cx="580" cy="360" r="56" class="node-circle"/>
+            <text x="580" y="366" class="node-label">SMILE Lab</text>
+          </g>
+        </svg>
+        <figcaption>Four research projects, each integrating machine learning with another discipline.</figcaption>
+      </figure>
+
+      <div class="card-pair">
+        <article class="ca-card ca-chosen">
+          <header>
+            <span class="tag tag-chosen">What I chose</span>
+            <h3>a three-step path</h3>
+          </header>
+          <ol class="ca-list">
+            <li><span class="ca-num">1</span><div><strong>CS + Psychology</strong><span>where I started</span></div></li>
+            <li><span class="ca-num">2</span><div><strong>CS + Finance</strong><span>one semester in. Traded a subject I love for one I decided was worth more to me.</span></div></li>
+            <li><span class="ca-num">3</span><div><strong>+ Mathematics</strong><span>added for perception, computer vision, the foundational models sitting underneath. A bet on a discipline that does not fully exist yet.</span></div></li>
+          </ol>
+          <p class="ca-coda">Interdisciplinarity by deliberate, personal design.</p>
+        </article>
+
+        <article class="ca-card ca-assigned">
+          <header>
+            <span class="tag tag-assigned">What I was assigned</span>
+            <h3>four labs</h3>
+          </header>
+          <ul class="ca-list">
+            <li><span class="ca-bullet"></span><div><strong>AI4Pain</strong><span>biosensing + ML. Reached me through a patron, on the strength of one transferable skill.</span></div></li>
+            <li><span class="ca-bullet"></span><div><strong>IMPEL</strong><span>machine learning methods aimed at a question that is really about education and opportunity.</span></div></li>
+            <li><span class="ca-bullet"></span><div><strong>RIVeR Lab</strong><span>the perception side of robotics. How a machine sees the physical world and makes sense of it.</span></div></li>
+            <li><span class="ca-bullet"></span><div><strong>SMILE Lab</strong><span>foundational vision models. Taking large pre-trained systems and pushing their accuracy higher.</span></div></li>
+          </ul>
+          <p class="ca-coda">The integration in every one of them is genuine. But I want to be honest: I did not pick most of those pairings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="coda" aria-labelledby="coda-h" class="full-bleed">
+      <h2 id="coda-h">Two axes</h2>
+
+      <p>The essay's spectrum captures one dimension of interdisciplinarity, the depth of integration. A second dimension, who can access that integration in practice, sits outside the essay's frame. Both dimensions are useful to consider together when mapping a field.</p>
+
+      <figure class="diagram axis-chart">
+        <svg viewBox="0 0 720 540" role="img" aria-labelledby="ax-t ax-d">
+          <title id="ax-t">Two axes: integration depth versus access control</title>
+          <desc id="ax-d">A two-dimensional chart. The horizontal axis runs from low integration on the left to high integration on the right. The vertical axis runs from open access at the bottom to patronized access at the top. CS and AI is plotted in the upper-right quadrant. Other quadrants are labeled with the kind of field they describe.</desc>
+          <defs>
+            <style>
+              .ax-axis { stroke: #1F1B12; stroke-width: 2; }
+              .ax-tick { stroke: #5B5240; stroke-width: 1; opacity: 0.4; stroke-dasharray: 3 4; }
+              .ax-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; fill: #5B5240; letter-spacing: 0.05em; text-transform: uppercase; }
+              .ax-quadrant { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; font-weight: 600; fill: #1F1B12; text-anchor: middle; }
+              .ax-quadrant-sub { font-family: "IBM Plex Serif", serif; font-style: italic; font-size: 12px; fill: #5B5240; text-anchor: middle; }
+              .ax-marker-ring { fill: none; stroke: #0D5C63; stroke-width: 2; opacity: 0.45; }
+              .ax-marker { fill: #0D5C63; }
+              .ax-marker-label { font-family: "IBM Plex Sans", sans-serif; font-size: 16px; font-weight: 700; fill: #0D5C63; }
+              .ax-marker-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #5B5240; letter-spacing: 0.04em; text-transform: uppercase; }
+            </style>
+          </defs>
+
+          <!-- crosshair ticks -->
+          <line x1="370" y1="80" x2="370" y2="460" class="ax-tick"/>
+          <line x1="80" y1="270" x2="660" y2="270" class="ax-tick"/>
+
+          <!-- axes -->
+          <line x1="80" y1="460" x2="660" y2="460" class="ax-axis"/>
+          <line x1="80" y1="80" x2="80" y2="460" class="ax-axis"/>
+          <polygon points="660,460 645,453 645,467" fill="#1F1B12"/>
+          <polygon points="80,80 73,95 87,95" fill="#1F1B12"/>
+
+          <!-- axis labels -->
+          <text x="660" y="486" class="ax-label" text-anchor="end">integration depth &rarr;</text>
+          <text x="105" y="80" class="ax-label" transform="rotate(-90 105 80)" text-anchor="end">access control &rarr;</text>
+
+          <text x="80" y="486" class="ax-label" text-anchor="start">low</text>
+          <text x="80" y="76" class="ax-label" text-anchor="start">high</text>
+
+          <!-- quadrant labels (upper-right is occupied by the dot + its labels) -->
+          <text x="225" y="180" class="ax-quadrant">a single field,</text>
+          <text x="225" y="200" class="ax-quadrant">gated by a patron</text>
+
+          <text x="225" y="370" class="ax-quadrant">a single field,</text>
+          <text x="225" y="390" class="ax-quadrant">open to anyone</text>
+
+          <text x="515" y="370" class="ax-quadrant">deep integration,</text>
+          <text x="515" y="390" class="ax-quadrant">open to anyone</text>
+
+          <!-- the dot -->
+          <circle cx="555" cy="170" r="22" class="ax-marker-ring"/>
+          <circle cx="555" cy="170" r="9" class="ax-marker"/>
+          <text x="555" y="130" class="ax-marker-label" text-anchor="middle">my work sits here</text>
+          <text x="555" y="218" class="ax-marker-sub" text-anchor="middle">AI4Pain &middot; IMPEL &middot; RIVeR &middot; SMILE</text>
+        </svg>
+        <figcaption>The horizontal axis follows from the essay's spectrum. The vertical axis tracks access control, which is harder to assess without direct experience.</figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js" defer></script>
+</body>
+</html>
